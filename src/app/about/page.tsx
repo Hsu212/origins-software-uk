@@ -8,6 +8,16 @@ interface PrincipleItem {
   body: string;
 }
 
+interface TeamMember {
+  id: string;
+  name: string;
+  tier: string;
+  role: string;
+  status: string;
+  focus: string;
+  photo: string;
+}
+
 const principles: PrincipleItem[] = [
   { title: 'Senior ownership', body: 'The people shaping the solution stay close to delivery.' },
   { title: 'Clarity by default', body: 'Scope, trade-offs, timelines and commercial decisions are made visible early.' },
@@ -15,7 +25,39 @@ const principles: PrincipleItem[] = [
   { title: 'Built to last', body: 'We care about maintainability, observability, security and the handover after launch.' },
 ];
 
+const teamMembers: TeamMember[] = [
+  {
+    id: 'founder',
+    name: 'Htet Aung',
+    tier: 'Founder',
+    role: 'Chief Executive Officer',
+    status: 'Active',
+    focus: 'Leading company direction, AI systems, and core engineering.',
+    photo: '/Htet.png',
+  },
+  {
+    id: 'cofounder-cto',
+    name: 'Hsu Myat Wai Maung',
+    tier: 'Co-Founder',
+    role: 'Chief Technology Officer',
+    status: 'Active',
+    focus: 'Co-founder and technical lead working closely on engineering and computer vision.',
+    photo: '/Hsu.png',
+  },
+  {
+    id: 'cofounder-cpo',
+    name: 'Yi Wai Tun',
+    tier: 'Co-Founder',
+    role: 'Chief Product Officer',
+    status: 'Active',
+    focus: 'Co-founder guiding product direction, marketing, and growth.',
+    photo: '/Yi.png',
+  },
+];
+
 export default function AboutPage() {
+  const [founder, ...coFounders] = teamMembers;
+
   return (
     <PageShell>
       <PageHero 
@@ -46,6 +88,63 @@ export default function AboutPage() {
               <p><LocalizedText text={body} /></p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section id="team" className="content-section">
+        <div className="section-kicker"><LocalizedText text="Team" /></div>
+        <h2><LocalizedText text="Founder & Co-Founders" /></h2>
+
+        <div className="mt-8 space-y-6">
+          {/* Founder Spotlight */}
+          <article className="feature-card modern-principle-card">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+              <img
+                src={founder.photo}
+                alt={founder.name}
+                className="h-28 w-28 sm:h-36 sm:w-36 shrink-0 rounded-2xl object-cover"
+              />
+              <div className="min-w-0 flex-1 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="feature-index">
+                    <LocalizedText text={founder.tier} /> · <LocalizedText text={founder.role} />
+                  </div>
+                  <div className="footer-assurance">
+                    <span className="footer-assurance-dot" /> <LocalizedText text={founder.status} />
+                  </div>
+                </div>
+                <h3>{founder.name}</h3>
+                <p><LocalizedText text={founder.focus} /></p>
+              </div>
+            </div>
+          </article>
+
+          {/* Co-Founders Row */}
+          <div className="grid gap-6 md:grid-cols-2">
+            {coFounders.map((member) => (
+              <article className="feature-card modern-principle-card" key={member.id}>
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
+                  <img
+                    src={member.photo}
+                    alt={member.name}
+                    className="h-24 w-24 sm:h-28 sm:w-28 shrink-0 rounded-2xl object-cover"
+                  />
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="feature-index">
+                        <LocalizedText text={member.tier} /> · <LocalizedText text={member.role} />
+                      </div>
+                      <div className="footer-assurance">
+                        <span className="footer-assurance-dot" /> <LocalizedText text={member.status} />
+                      </div>
+                    </div>
+                    <h3>{member.name}</h3>
+                    <p><LocalizedText text={member.focus} /></p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
